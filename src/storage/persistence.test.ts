@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { defaultData, loadStoredData, saveStoredData, streakForDates } from './persistence';
 
 describe('persistência', () => {
+  it('usa o tema claro por defeito', () => {
+    expect(defaultData().settings.theme).toBe('light');
+  });
   it('recupera de JSON corrompido e completa dados parciais', () => {
     expect(loadStoredData({ getItem: () => '{não-json' })).toEqual(defaultData());
     const partial = loadStoredData({ getItem: () => JSON.stringify({ version: 1, settings: { theme: 'dark' } }) });

@@ -9,7 +9,7 @@ export interface StoredData {
   dailyDates: string[]; bestStreak: number; settings: Settings;
 }
 const KEY = 'coroa:v1';
-export const defaultData = (): StoredData => ({ version: 1, games: {}, completed: [], recent: [], dailyDates: [], bestStreak: 0, settings: { theme: 'system', sound: false, immediateValidation: true } });
+export const defaultData = (): StoredData => ({ version: 1, games: {}, completed: [], recent: [], dailyDates: [], bestStreak: 0, settings: { theme: 'light', sound: false, immediateValidation: true } });
 
 export function loadStoredData(storage: Pick<Storage, 'getItem'> = localStorage): StoredData {
   try {
