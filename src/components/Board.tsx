@@ -4,6 +4,7 @@ import type { GameState } from '../game/state';
 import { findConflicts, regionAt } from '../game/rules';
 import type { Hint } from '../game/hints';
 import { unitContains } from '../game/hints';
+import { Crown } from './Icons';
 
 interface Props { puzzle: Puzzle; state: GameState; validate: boolean; hint: Hint | null; onCycle(index: number): void; onX(index: number): void; onDragX(index: number): void; onQueen(index: number): void; onSelect(index: number): void }
 
@@ -62,7 +63,7 @@ export function Board({ puzzle, state, validate, hint, onCycle, onX, onDragX, on
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onCycle(index); }
   };
   return (
-    <div className={`board size-${puzzle.size}`} role="grid" aria-label={`${puzzle.size} by ${puzzle.size} board`} aria-rowcount={puzzle.size} aria-colcount={puzzle.size} style={{ '--size': puzzle.size } as React.CSSProperties}>
+    <div className={`board size-${puzzle.size}${state.completed ? ' solved' : ''}`} role="grid" aria-label={`${puzzle.size} by ${puzzle.size} board`} aria-rowcount={puzzle.size} aria-colcount={puzzle.size} style={{ '--size': puzzle.size } as React.CSSProperties}>
       {state.cells.map((value, index) => {
         const row = Math.floor(index / puzzle.size); const col = index % puzzle.size; const region = regionAt(puzzle, index);
         const top = row === 0 || regionAt(puzzle, index - puzzle.size) !== region;
@@ -73,7 +74,7 @@ export function Board({ puzzle, state, validate, hint, onCycle, onX, onDragX, on
         const classes = ['cell', `region-${region}`, value === 0 && 'empty', top && 'edge-top', left && 'edge-left', right && 'edge-right', bottom && 'edge-bottom', state.selected === index && 'selected', reasons && 'conflict', hint?.index === index && 'hint-cell', unitContains(puzzle, index, hint) && 'hint-unit'].filter(Boolean).join(' ');
         const stateName = value === 2 ? 'crown' : value === 1 ? 'X' : 'empty';
         const reasonName = { linha: 'row', coluna: 'column', região: 'region', diagonal: 'diagonal' } as const;
-        return <button id={`cell-${index}`} data-cell-index={index} key={index} role="gridcell" className={classes} tabIndex={state.selected === index ? 0 : -1} aria-rowindex={row + 1} aria-colindex={col + 1} aria-selected={state.selected === index} aria-label={`Row ${row + 1}, column ${col + 1}, region ${region + 1}, ${stateName}${reasons ? `, conflict: ${reasons.map((reason) => reasonName[reason]).join(', ')}` : ''}`} onFocus={() => onSelect(index)} onPointerDown={(event) => startDrag(event, index)} onPointerMove={continueDrag} onClick={() => clickCell(index)} onContextMenu={(event: MouseEvent) => { event.preventDefault(); onX(index); }} onKeyDown={(event) => moveSelection(event, index)}><span className="cell-mark" aria-hidden="true">{value === 2 ? '♛' : value === 1 ? '×' : ''}</span>{reasons && <span className="conflict-mark" aria-hidden="true">!</span>}</button>;
+        return <button id={`cell-${index}`} data-cell-index={index} key={index} role="gridcell" className={classes} style={{ '--row': row } as React.CSSProperties} tabIndex={state.selected === index ? 0 : -1} aria-rowindex={row + 1} aria-colindex={col + 1} aria-selected={state.selected === index} aria-label={`Row ${row + 1}, column ${col + 1}, region ${region + 1}, ${stateName}${reasons ? `, conflict: ${reasons.map((reason) => reasonName[reason]).join(', ')}` : ''}`} onFocus={() => onSelect(index)} onPointerDown={(event) => startDrag(event, index)} onPointerMove={continueDrag} onClick={() => clickCell(index)} onContextMenu={(event: MouseEvent) => { event.preventDefault(); onX(index); }} onKeyDown={(event) => moveSelection(event, index)}><span className="cell-mark" aria-hidden="true">{value === 2 ? <Crown/> : value === 1 ? '×' : ''}</span>{reasons && <span className="conflict-mark" aria-hidden="true">!</span>}</button>;
       })}
     </div>
   );

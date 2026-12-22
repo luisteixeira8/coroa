@@ -91,7 +91,7 @@ describe('percursos principais', () => {
   it('permite jogar integralmente com teclado e desfazer', async () => {
     await openDaily(); const first = screen.getByRole('gridcell', { name: /Row 1, column 1/ });
     first.focus(); fireEvent.keyDown(first, { key: 'x' }); expect(first).toHaveTextContent('×');
-    fireEvent.keyDown(first, { key: 'q' }); expect(first).toHaveTextContent('♛');
+    fireEvent.keyDown(first, { key: 'q' }); expect(first).toHaveAccessibleName(/crown/);
     fireEvent.keyDown(first, { key: 'ArrowRight' }); expect(screen.getByRole('gridcell', { name: /Row 1, column 2/ })).toHaveFocus();
     fireEvent.keyDown(window, { key: 'z', ctrlKey: true });
     await act(async () => undefined); expect(first).toHaveTextContent('×');

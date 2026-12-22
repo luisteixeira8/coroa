@@ -1,6 +1,6 @@
 # Coroa
 
-**Coroa** is a static logic game with a daily challenge, free play, progressive hints, local statistics, and 1,000 pre-generated puzzles with unique solutions.
+**Coroa** is a static logic game with a daily challenge, free play, progressive hints, local statistics, a level picker, and 2,000 pre-generated puzzles with unique solutions.
 
 It has no backend, accounts, paid services, or required external resources. Progress is stored in the browser with `localStorage`.
 
@@ -13,6 +13,7 @@ On a computer, right-click to place or remove an X. Use the arrow keys to move; 
 ## Technology
 
 - React, strict TypeScript, and Vite
+- Bricolage Grotesque, bundled locally through Fontsource
 - Vitest, Testing Library, and jsdom
 - ESLint with TypeScript and React rules
 - Progressively loaded static JSON puzzle data
@@ -33,7 +34,7 @@ tools/
   lib/generator.ts  solutions, connected regions, and puzzle creation
   generate-database.ts
   validate-database.ts
-public/puzzles/     manifest and 40 blocks of 25 puzzles
+public/puzzles/     manifest and 80 blocks of 25 puzzles
 .github/workflows/deploy.yml
 ```
 
@@ -63,7 +64,7 @@ npm run typecheck
 npm test
 ```
 
-The tests cover game rules, conflicts, connected regions, solution counting, canonical transformations, difficulty classification, deterministic daily selection, state history, hints, persistence, progressive loading, completion, and the main interface flows. The full database test independently solves all 1,000 puzzles.
+The tests cover game rules, conflicts, connected regions, solution counting, canonical transformations, difficulty classification, deterministic daily selection, state history, hints, persistence, progressive loading, completion, and the main interface flows. The full database test independently solves all 2,000 puzzles.
 
 ## Generate the puzzle database
 
@@ -81,13 +82,13 @@ Difficulty is based on solver metrics. The score combines hypotheses (×12), bac
 
 Board size never determines difficulty on its own.
 
-## Validate all 1,000 puzzles
+## Validate all 2,000 puzzles
 
 ```bash
 npm run puzzles:validate
 ```
 
-The validator reads every block and checks checksums, schemas, the 300/400/300 distribution, IDs, connected regions, canonical signatures, and difficulty labels. It solves every puzzle independently without trusting the stored solution and stops each search after finding two solutions. Any failure produces a non-zero exit code.
+The validator reads every block and checks checksums, schemas, the 600/800/600 distribution, IDs, connected regions, canonical signatures, and difficulty labels. It solves every puzzle independently without trusting the stored solution and stops each search after finding two solutions. Any failure produces a non-zero exit code.
 
 It writes:
 

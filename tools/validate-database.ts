@@ -10,7 +10,7 @@ import { solvePuzzle } from '../src/puzzles/solver';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const DATA = resolve(ROOT, 'public/puzzles');
-const expected: Record<Difficulty, number> = { easy: 300, medium: 400, hard: 300 };
+const expected: Record<Difficulty, number> = { easy: 600, medium: 800, hard: 600 };
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
 
 function metricSummary(puzzles: Puzzle[], key: keyof SolverMetrics): { min: number; max: number; average: number } {
@@ -56,7 +56,7 @@ async function main(): Promise<void> {
     sizeCounts[String(puzzle.size)] = (sizeCounts[String(puzzle.size)] ?? 0) + 1;
     if ((index + 1) % 100 === 0) process.stdout.write(`Validados ${index + 1}/${puzzles.length}\n`);
   }
-  if (puzzles.length !== 1000) errors.push(`Total inválido: ${puzzles.length}`);
+  if (puzzles.length !== 2000) errors.push(`Total inválido: ${puzzles.length}`);
   for (const difficulty of Object.keys(expected) as Difficulty[]) if (difficultyCounts[difficulty] !== expected[difficulty]) errors.push(`Distribuição ${difficulty}: ${difficultyCounts[difficulty]}`);
   if (duplicateIds.length) errors.push(`${duplicateIds.length} IDs repetidos`);
   if (duplicateSignatures.length) errors.push(`${duplicateSignatures.length} assinaturas repetidas`);

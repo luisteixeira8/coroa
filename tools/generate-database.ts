@@ -8,7 +8,7 @@ const ROOT = resolve(import.meta.dirname, '..');
 const OUTPUT = resolve(ROOT, 'public/puzzles');
 const VERSION = 1;
 const FIXED_SEED_START = 0x00c0a0a;
-const TARGETS: Record<Difficulty, number> = { easy: 300, medium: 400, hard: 300 };
+const TARGETS: Record<Difficulty, number> = { easy: 600, medium: 800, hard: 600 };
 const BLOCK_SIZE = 25;
 const order: Difficulty[] = ['easy', 'medium', 'hard'];
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
@@ -26,7 +26,7 @@ async function main(): Promise<void> {
       candidate.id = stableId(candidate.difficulty, bucket.length);
       bucket.push(candidate); signatures.add(candidate.signature);
       const total = order.reduce((sum, difficulty) => sum + buckets[difficulty].length, 0);
-      if (total % 50 === 0) process.stdout.write(`Gerados ${total}/1000 [${buckets.easy.length}/${buckets.medium.length}/${buckets.hard.length}] (tentativas: ${attempts})\n`);
+      if (total % 50 === 0) process.stdout.write(`Gerados ${total}/2000 [${buckets.easy.length}/${buckets.medium.length}/${buckets.hard.length}] (tentativas: ${attempts})\n`);
     }
     if (attempts > 2_000_000) throw new Error(`Não foi possível cumprir a distribuição: ${JSON.stringify(Object.fromEntries(order.map((d) => [d, buckets[d].length])))}`);
   }
