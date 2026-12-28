@@ -1,6 +1,6 @@
 # Coroa
 
-**Coroa** is a static logic game with a daily challenge, free play, progressive hints, local statistics, a level picker, and 2,000 pre-generated puzzles with unique solutions.
+**Coroa** is a static logic game with a daily challenge, free play, progressive hints, local statistics, a level picker, an illustrated how-to-play guide, and 2,000 pre-generated puzzles with unique solutions.
 
 It has no backend, accounts, paid services, or required external resources. Progress is stored in the browser with `localStorage`.
 

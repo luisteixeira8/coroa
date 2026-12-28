@@ -7,9 +7,11 @@ export interface Settings { theme: Theme; sound: boolean; immediateValidation: b
 export interface StoredData {
   version: 1; games: Record<string, GameState>; completed: Completion[]; recent: string[];
   dailyDates: string[]; bestStreak: number; settings: Settings;
+  /** O guia "How to play" já foi mostrado uma vez. */
+  tutorialSeen: boolean;
 }
 const KEY = 'coroa:v1';
-export const defaultData = (): StoredData => ({ version: 1, games: {}, completed: [], recent: [], dailyDates: [], bestStreak: 0, settings: { theme: 'light', sound: false, immediateValidation: true } });
+export const defaultData = (): StoredData => ({ version: 1, games: {}, completed: [], recent: [], dailyDates: [], bestStreak: 0, tutorialSeen: false, settings: { theme: 'light', sound: false, immediateValidation: true } });
 
 export function loadStoredData(storage: Pick<Storage, 'getItem'> = localStorage): StoredData {
   try {
@@ -23,6 +25,8 @@ export function loadStoredData(storage: Pick<Storage, 'getItem'> = localStorage)
       recent: Array.isArray(parsed.recent) ? parsed.recent : [],
       dailyDates: Array.isArray(parsed.dailyDates) ? parsed.dailyDates : [],
       settings: { ...base.settings, ...(parsed.settings ?? {}) },
+      // Quem já tem progresso guardado não precisa do guia inicial.
+      tutorialSeen: parsed.tutorialSeen === true || (Array.isArray(parsed.completed) && parsed.completed.length > 0),
     };
   } catch { return defaultData(); }
 }

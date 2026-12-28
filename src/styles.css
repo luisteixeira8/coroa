@@ -143,8 +143,6 @@ h1, h2, h3 { font-weight: 750; letter-spacing: -.02em; line-height: 1.1; }
 .modal h2 { font-size: 1.4rem; margin: 0; }
 .modal h3 { margin: 24px 0 10px; font-size: 1rem; }
 .modal p { line-height: 1.55; }
-.instructions li { margin: 8px 0; line-height: 1.5; }
-.instructions kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--sunken); font: inherit; font-size: .85em; }
 .settings fieldset { border: 0; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 8px; }
 .settings legend { font-weight: 700; margin-bottom: 6px; padding: 0; }
 .settings fieldset label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-right: 12px; }
@@ -218,11 +216,24 @@ h1, h2, h3 { font-weight: 750; letter-spacing: -.02em; line-height: 1.1; }
 .home-stats-card dt { color: var(--muted); }
 .home-stats-card dd { margin: 0; font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .home-rules { scroll-margin-top: 16px; padding: 64px 0 24px; }
-.home-rules h2 { margin: 0 0 24px; font-size: clamp(1.7rem, 4vw, 2.4rem); }
-.home-rules ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.home-rules li { display: grid; gap: 14px; align-content: start; }
-.home-rules li b { font-size: 1.1rem; }
-.home-rules li p { margin: 4px 0 0; color: var(--muted); line-height: 1.5; max-width: 34ch; }
+.home-rules h2 { margin: 0 0 16px; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.home-rules .howto { max-width: 860px; }
+
+/* Guia "How to play" */
+.howto h3 { margin: 28px 0 12px; font-size: 1.15rem; }
+.howto p { margin: 10px 0 0; line-height: 1.55; max-width: 68ch; }
+.howto-goal { font-size: 1.08rem; }
+.rule-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px 24px; }
+.rule-list li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
+.rule-list li p { margin: 2px 0 0; color: var(--muted); line-height: 1.45; }
+.tap-cycle { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tap-cycle li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 8px; border-radius: 12px; background: var(--sunken); text-align: center; font-size: .9rem; line-height: 1.35; }
+.tap-tile { width: 52px; height: 52px; display: grid; place-items: center; border: 2px solid var(--board-line); border-radius: 6px; background: color-mix(in srgb, var(--tile) var(--tile-mix), #0a1230); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45); color: rgba(16, 29, 74, .62); font-size: 1.7rem; font-weight: 500; line-height: 1; }
+.tap-tile .crown { width: 68%; height: 68%; }
+.howto-tips { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.howto-tips li { padding-left: 14px; border-left: 3px solid var(--gold); line-height: 1.5; max-width: 68ch; }
+.howto kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--sunken); font: inherit; font-size: .85em; }
+.howto-done { margin-top: 22px; }
 .rule-diagram { width: 76px; height: 76px; }
 .rule-diagram rect { fill: var(--paper); stroke: var(--line); stroke-width: 1.5; }
 .rule-diagram rect.lit { fill: color-mix(in srgb, var(--accent) 22%, var(--paper)); stroke: var(--accent); }
@@ -248,8 +259,6 @@ h1, h2, h3 { font-weight: 750; letter-spacing: -.02em; line-height: 1.1; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding: 24px 0 40px; }
   .hero-art { justify-self: center; width: min(100%, 420px); }
   .home-options { grid-template-columns: 1fr; }
-  .home-rules ul { grid-template-columns: 1fr; gap: 20px; }
-  .home-rules li { grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
 }
 
 /* Telemóvel: tabuleiro a toda a largura, ferramentas fixas em baixo */
@@ -288,6 +297,9 @@ h1, h2, h3 { font-weight: 750; letter-spacing: -.02em; line-height: 1.1; }
   .free-card, .home-stats-card { padding: 18px; }
   .free-actions { grid-template-columns: 1fr; }
   .home-rules { padding-top: 44px; }
+  .tap-cycle { grid-template-columns: 1fr; }
+  .tap-cycle li { grid-template-columns: auto 1fr; justify-items: start; align-items: center; text-align: left; padding: 10px 12px; gap: 14px; }
+  .tap-tile { width: 44px; height: 44px; font-size: 1.4rem; }
   .home-footer p { display: none; }
 }
 @keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
