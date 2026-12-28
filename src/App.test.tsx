@@ -35,6 +35,8 @@ async function openDaily() {
   fireEvent.click(await screen.findByRole('button', { name: /Play now/ }));
   expect(await screen.findByRole('heading', { name: /Level 000[1-3]/ })).toBeInTheDocument();
   expect(screen.getByText('Easy', { selector: '.difficulty' })).toBeInTheDocument();
+  // O guia abre no primeiro jogo; os percursos seguintes começam com ele fechado.
+  fireEvent.click(await screen.findByRole('button', { name: 'Start playing' }));
 }
 
 describe('percursos principais', () => {
@@ -45,6 +47,20 @@ describe('percursos principais', () => {
     expect(screen.getByRole('button', { name: /Start a level/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Medium' })).toHaveAttribute('aria-pressed', 'true');
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('mostra o guia no primeiro jogo e não volta a abri-lo sozinho', async () => {
+    render(<App/>);
+    fireEvent.click(await screen.findByRole('button', { name: /Play now/ }));
+    expect(await screen.findByRole('heading', { name: 'How to play' })).toBeInTheDocument();
+    expect(screen.getByText(/Look for the smallest region/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Start playing' }));
+    expect(screen.queryByRole('heading', { name: 'How to play' })).not.toBeInTheDocument();
+    await waitFor(() => expect(localStorage.getItem('coroa:v1')).toContain('"tutorialSeen":true'));
+    cleanup(); clearPuzzleCacheForTests(); mockNetwork(); render(<App/>);
+    fireEvent.click(await screen.findByRole('button', { name: /Play now/ }));
+    await screen.findByRole('heading', { name: /Level 000[1-3]/ });
+    expect(screen.queryByRole('heading', { name: 'How to play' })).not.toBeInTheDocument();
   });
 
   it('abre o desafio diário, faz jogadas e recupera o progresso após atualização', async () => {

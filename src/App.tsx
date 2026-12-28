@@ -3,6 +3,7 @@ import { Board } from './components/Board';
 import { Crown, CrownLogo, Icon } from './components/Icons';
 import { LevelPicker } from './components/LevelPicker';
 import { HomePage } from './components/HomePage';
+import { HowToPlay } from './components/HowToPlay';
 import { Modal } from './components/Modal';
 import { gameReducer, initialGame, type GameAction, type GameState } from './game/state';
 import { getHint, type Hint } from './game/hints';
@@ -52,11 +53,12 @@ export default function App() {
       setGame(restored);
       completionHandled.current = restored.completed;
       if (restored.completed) setPanel('complete');
+      else if (!stored.tutorialSeen) { setPanel('instructions'); setStored((current) => ({ ...current, tutorialSeen: true })); }
       setStored((current) => ({ ...current, recent: [next.id, ...current.recent.filter((id) => id !== next.id)].slice(0, 30) }));
       setMessage(`Puzzle ${next.id} loaded.`);
     } catch (error) { setLoadError(error instanceof Error ? error.message : 'Could not load the puzzle.'); }
     finally { setLoading(false); }
-  }, [stored.games]);
+  }, [stored.games, stored.tutorialSeen]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -68,9 +70,10 @@ export default function App() {
     setStored((current) => ({ ...current, games: { ...current.games, [puzzle.id]: game } }));
   }, [game, puzzle]);
   useEffect(() => {
+    if (panel === 'instructions') return;
     const timer = window.setInterval(() => dispatch({ type: 'tick' }), 1000);
     return () => window.clearInterval(timer);
-  }, [dispatch]);
+  }, [dispatch, panel]);
 
   const playSound = useCallback(() => {
     if (!stored.settings.sound) return;
@@ -191,7 +194,7 @@ export default function App() {
     <div className="sr-live" aria-live="polite">{message}</div>
 
     {levelsModal}
-    {panel === 'instructions' && <Modal title="How to play" onClose={() => setPanel(null)} wide><div className="instructions"><p>Place exactly one crown in every row, column, and colored region. Two crowns also cannot touch diagonally.</p><ol><li><b>First tap:</b> mark the cell with an X.</li><li><b>Second tap:</b> place a crown.</li><li><b>Third tap:</b> clear the cell.</li></ol><p>Drag across cells to mark several with an X at once.</p><p className="keyboard-help">On a computer, right-click to place an X, use the arrow keys to move, and press <kbd>X</kbd>, <kbd>Q</kbd>, <kbd>Enter</kbd>, or <kbd>Space</kbd> to play. Undo with <kbd>Ctrl/⌘ Z</kbd>.</p></div></Modal>}
+    {panel === 'instructions' && <Modal title="How to play" onClose={() => setPanel(null)} wide><HowToPlay/><button className="primary howto-done" onClick={() => setPanel(null)}>Start playing</button></Modal>}
     {panel === 'settings' && <Modal title="Settings" onClose={() => setPanel(null)}><div className="settings"><fieldset><legend>Theme</legend>{(['system', 'light', 'dark'] as Theme[]).map((theme) => <label key={theme}><input type="radio" name="theme" checked={stored.settings.theme === theme} onChange={() => setStored((current) => ({ ...current, settings: { ...current.settings, theme } }))}/>{theme === 'system' ? 'System' : theme === 'light' ? 'Light' : 'Dark'}</label>)}</fieldset><label className="toggle"><span><b>Subtle sound</b><small>Off by default</small></span><input type="checkbox" checked={stored.settings.sound} onChange={(event) => setStored((current) => ({ ...current, settings: { ...current.settings, sound: event.target.checked } }))}/></label><label className="toggle"><span><b>Check errors immediately</b><small>Highlights conflicts in the current board</small></span><input type="checkbox" checked={stored.settings.immediateValidation} onChange={(event) => setStored((current) => ({ ...current, settings: { ...current.settings, immediateValidation: event.target.checked } }))}/></label></div></Modal>}
     {panel === 'stats' && <Modal title="Statistics" onClose={() => setPanel(null)} wide><div className="stats-grid"><article><strong>{completedIds.size}</strong><span>levels solved</span></article><article><strong>{stats.rate}%</strong><span>completion rate</span></article><article><strong>{stats.streak}</strong><span>current streak</span></article><article><strong>{stored.completed.filter((item) => item.hints > 0).length}</strong><span>games with hints</span></article></div><h3>Best times</h3>{Object.keys(stats.best).length ? <ul className="history">{Object.entries(stats.best).map(([key, seconds]) => <li key={key}><span>{key}</span><b>{formatTime(seconds)}</b></li>)}</ul> : <p>Solve a level to record your first time.</p>}<h3>Recent history</h3>{stored.completed.length ? <ul className="history">{stored.completed.slice(-8).reverse().map((item, index) => <li key={`${item.id}-${index}`}><span>{item.id}, {difficultyName[item.difficulty]}</span><b>{formatTime(item.seconds)}</b></li>)}</ul> : <p>Nothing here yet.</p>}</Modal>}
     {panel === 'complete' && <Modal title="Crown claimed" onClose={() => setPanel(null)}><div className="completion"><div className="celebration" aria-hidden="true"><Crown/></div><p>You solved puzzle <b>{puzzle.id}</b>.</p><div className="completion-metrics"><span><small>Time</small><b>{formatTime(game.elapsed)}</b></span><span><small>Errors</small><b>{game.errors}</b></span><span><small>Hints</small><b>{game.hints}</b></span><span><small>Level</small><b>{difficultyName[puzzle.difficulty]}</b></span></div>{mode === 'free' && <button className="primary" onClick={() => { setPanel(null); startFree(); }}>Play another level</button>}<button className={mode === 'free' ? 'secondary' : 'primary'} onClick={() => void share()}>Share result</button><button className="secondary" onClick={() => void copyResult()}>Copy result</button><button className="text-button centered home-link" onClick={() => { setPanel(null); setShowHome(true); }}>Go to home page</button></div></Modal>}
